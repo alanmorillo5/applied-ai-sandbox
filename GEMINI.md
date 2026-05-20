@@ -45,4 +45,9 @@ pytest tests/test_task_01.py
 - Plan before implementing — ask Claude for a plan first.
 - Run `pytest` after each substantive change.
 - If Claude proposes editing a test to "make it pass," push back. The
-  tests are the spec.
+  tests are the spec
+
+## Auth
+
+- Ensure all user notes stay private to that user.
+- Use traditional flask-login
