@@ -7,8 +7,11 @@
     body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
     h1 { margin-bottom: 0.25rem; }
     .meta { color: #666; margin-bottom: 1.5rem; }
-    .note { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 0.75rem; }
+    .note { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 0.75rem; position: relative; }
+    .note.pinned { background: #f8f9fa; border-left: 4px solid #1a2540; }
     .note h3 { margin: 0 0 0.5rem; }
+    .pin-btn { position: absolute; top: 1rem; right: 1rem; background: none; border: 1px solid #ccc; border-radius: 4px; padding: 0.25rem 0.5rem; font-size: 0.8rem; cursor: pointer; color: #555; }
+    .pin-btn:hover { background: #eee; }
     a.btn { display: inline-block; background: #1a2540; color: #fff; padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none; }
   </style>
 </head>
@@ -20,8 +23,13 @@
 
   <h2 style="margin-top: 2rem;">Your notes ({{ notes|length }})</h2>
   {% if notes %}
-    {% for note in notes %}
-      <div class="note">
+    {% for idx, note in notes %}
+      <div class="note {% if note.get('pinned', False) %}pinned{% endif %}">
+        <form action="{{ url_for('pin_note', idx=idx) }}" method="POST">
+          <button type="submit" class="pin-btn">
+            {% if note.get('pinned', False) %}Unpin 📌{% else %}Pin 📌{% endif %}
+          </button>
+        </form>
         <h3>{{ note.title }}</h3>
         <p>{{ note.body }}</p>
       </div>
