@@ -9,6 +9,8 @@
     .meta { color: #666; margin-bottom: 1.5rem; }
     .note { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 0.75rem; }
     .note h3 { margin: 0 0 0.5rem; }
+    .tags { margin-top: 0.75rem; font-size: 0.85rem; color: #666; }
+    .tag { background: #eee; padding: 0.2rem 0.5rem; border-radius: 4px; margin-right: 0.25rem; }
     a.btn { display: inline-block; background: #1a2540; color: #fff; padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none; }
   </style>
 </head>
@@ -24,6 +26,12 @@
       <div class="note">
         <h3>{{ note.title }}</h3>
         <p>{{ note.body }}</p>
+        {% if note.tags %}
+          <div class="tags">
+            <strong>Tags:</strong>
+            <span class="tag">{{ note.tags }}</span>
+          </div>
+        {% endif %}
       </div>
     {% endfor %}
   {% else %}
